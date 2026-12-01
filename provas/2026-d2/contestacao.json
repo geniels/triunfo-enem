@@ -1,0 +1,99 @@
+{
+ "manuais": {},
+ "dispensadas": {
+  "119": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “alimentação110220ve5060hzpotênciamédiaemuso158wemespera1w” perto de “aparelhodetvseumapessoaa””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela, que entra como imagem"
+  },
+  "154": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “materialespessuradamantacmpreçoacada1000cm3i10r2600ii20r1200” perto de “adosnoquadroutilize3como””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela, que entra como imagem"
+  }
+ },
+ "itens": {
+  "94": {
+   "motivos": [
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "97": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “cd” perto de “aclássicaadbe””",
+    "o extrator avisou: alternativas encontradas: AB; enunciado não identificado"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "100": {
+   "motivos": [
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "135": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “h o h oh” · “h 2 o 2 h 4 o 2 2 2” · “2 h o o 2 h h 2 e 2 2 2” · “6 h o 2 h o h 2 2 2” · “2 h o 2 h o 2 2 2” · “falta “2” perto de “eprocessoéahohohbh2o2h4o””"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "149": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “tempo” · “b” · “c” · “d” · “e tempo” · “falta “bdistân” perto de “dedadostempoccvolumededa””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "151": {
+   "motivos": [
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "171": {
+   "motivos": [
+    "alternativa A começa com outra letra solta ('A 365')",
+    "alternativa B começa com outra letra solta ('B 365')",
+    "alternativa C começa com outra letra solta ('C 365')",
+    "alternativa D começa com outra letra solta ('D 1')",
+    "alternativa E começa com outra letra solta ('E 30')",
+    "a outra leitura do caderno não confirma: “a 365” · “b 365” · “c 365” · “e 30” · “falta “12” perto de “onsideradosaa365bb365cc3”” · “falta “30” perto de “eradosaa365bb365cc365dd1””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "172": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “cd” perto de “eoplanoaéadbe””",
+    "o extrator avisou: alternativas encontradas: AB; enunciado não identificado"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "174": {
+   "motivos": [
+    "alternativa A começa com outra letra solta ('A 30 3×2')",
+    "alternativa B começa com outra letra solta ('B 30 3 + 2')",
+    "alternativa C começa com outra letra solta ('C 30')",
+    "a outra leitura do caderno não confirma: “falta “2” perto de “32bb3032cc30d3032e3032””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "176": {
+   "motivos": [
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  },
+  "180": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “cd” perto de “caligadaéadbe””",
+    "o extrator avisou: alternativas encontradas: AB; enunciado não identificado; fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-12-01T01:04:52"
+  }
+ }
+}

@@ -41,8 +41,17 @@ quatro cadernos achou e corrigiu erros sem aviso que o piloto não via: páginas
 perdida na margem, citações embaralhadas e expoentes na linha errada, agora com redes de segurança. O teste completo
 num banco de cópia confirmou o caminho: importação, app (print a 390 px e no tema escuro, texto comum das questões
 06 a 10 de 2025) e TRI de 2024 e 2025 com a escala conferida (2025 lido com o `inflate64`, por causa do Deflate64).
-**Versão 0.5.10 publicada** (2026-12-01): as provas de 2024 e 2025 chegam aos estudantes. **Próximo passo:** 5.4
-(Raspberry Pi), que precisa de um aparelho para testar. A 3.3 (IA local) aguarda a medição de desempenho.
+**Versão 0.5.10 publicada** (2026-12-01): as provas de 2024 e 2025 chegam aos estudantes.
+**SignPath recusou** (2026-12-01): pedem evidência de uso (números no GitHub, comentários). O instalador segue sem
+assinatura; tentar de novo quando houver uso, ou outra via (ver a conversa de 2026-12-01).
+**5.5 prova de 2026 em andamento** (2026-12-01, ADR 0031): cadernos extraídos em `provas/2026-d1` e `2026-d2` (185
+questões) e conferidos antes da revisão (`conferir_revisao.py --todas`: 11 alertas, todos no 2º dia). Sem nota TRI e
+sem assunto até saírem os microdados de 2026 (fim de 2027). Ao preparar 2026 apareceram e foram corrigidos: letras
+espaçadas no PDF ("Q U ES T Ã O", "A q uím ica"), "PROPOSTA DE REDAÇÃO" sem fim de bloco e lascas de texto vizinho
+na borda das figuras. **Defeito publicado:** na 0.5.10, a 45 do 1º dia de 2025 (print) leva a proposta de redação
+como 2ª imagem; corrigido na extração, sai na próxima versão.
+**Próximo passo:** o autor revisa 2026 (`revisao_prova.py provas\2026-d1 provas\pdf\2026_GB_impresso_D1_CD1.pdf 1`)
+e reavalia a 45 de 2025; depois, importar, pacote de dados e versão. 5.4 (Raspberry Pi) espera um aparelho.
 
 ## Fases
 

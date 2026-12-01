@@ -28,7 +28,7 @@ from revisao_prova import chave  # noqa: E402
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # avisos de fonte que não mudam o texto
 IMAGEM = re.compile(r"!\[[^\]]*\]\([^)]*\)")
-DEPOIS = re.compile(r"$|questão|questões|\d{6}az|abcde")  # o que vem depois de uma questão: a próxima, o rodapé
+DEPOIS = re.compile(r"$|questão|questões|p?\d{6}az|abcde")  # depois de uma questão: a próxima, o rodapé (2026: "p010175az")
 RUIDO = re.compile(r"(enem\d{4}|enen\d{4})+")  # marca-d'água que o pypdf lê no meio do texto
 CONTROLE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\ufffd\ue000-\uf8ff]")  # controle, caractere ilegível e área privada (símbolo sem tradução)
 
@@ -117,7 +117,7 @@ def sinais(q: dict) -> list[str]:
     motivos = []
     if CONTROLE.search(tudo):
         motivos.append("caracteres estranhos no texto (símbolo que não foi lido)")
-    if all(alts) and len({re.sub(r"\s+", "", a.lower()) for a in alts}) < len(alts):  # "<" e ">" contam
+    if all(alts) and len({re.sub(r"\s+", "", a) for a in alts}) < len(alts):  # "<", ">" e "AABB"/"aabb" contam
         motivos.append("alternativas com o mesmo texto (fração ou símbolo perdido?)")
     if any(not a for a in alts):
         motivos.append("alternativa vazia")
@@ -129,13 +129,14 @@ def sinais(q: dict) -> list[str]:
     return motivos
 
 
-def conferir(pasta: Path, caderno: Path) -> dict:
-    revisao = json.loads((pasta / "revisao.json").read_text(encoding="utf-8"))
+def conferir(pasta: Path, caderno: Path, todas: bool = False) -> dict:
+    arq = pasta / "revisao.json"
+    revisao = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
     paginas = [p.extract_text() or "" for p in PdfReader(caderno).pages]
     itens = {}
     for q in json.loads((pasta / "questoes.json").read_text(encoding="utf-8")):
         k = chave(q)
-        decisao = revisao.get(k, {}).get("decisao")
+        decisao = revisao.get(k, {}).get("decisao") or ("texto" if todas else None)  # antes da revisão: tudo como texto
         pagina = " ".join(paginas[q["pagina"] - 1: q["pagina"] + 1])  # a questão pode seguir na página seguinte
         ref = "".join(palavras(re.sub(r"-\s*\n\s*", "", pagina)))  # hífen no fim da linha
         if decisao == "print":  # o print é o próprio caderno, mas o recorte pode ter deixado parte de fora
@@ -162,7 +163,7 @@ def gravar(pasta: Path, automaticos: dict) -> dict:
     Escritos à mão no arquivo: "manuais" (chave -> motivos achados olhando o caderno) e "dispensadas" (chave ->
     {"motivos": os automáticos, "por que": quem olhou e o que viu}): um alarme falso conferido sai da lista enquanto
     os motivos automáticos forem os mesmos. Cada questão contestada guarda "desde": a decisão do revisor só vale se
-    for posterior. Se os motivos não mudaram numa nova rodada, o "desde" fica o mesmo.
+    for posterior. Numa nova rodada, o "desde" só muda se aparecer motivo que não estava antes.
     """
     arq = pasta / "contestacao.json"
     antigo = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
@@ -175,7 +176,9 @@ def gravar(pasta: Path, automaticos: dict) -> dict:
         if not motivos:
             continue
         anterior = antigo.get("itens", {}).get(k, {})
-        itens[k] = {"motivos": motivos, "desde": anterior["desde"] if anterior.get("motivos") == motivos else agora}
+        # Só motivo NOVO reabre: se a lista encolheu (a questão virou print e os alertas de texto saíram), vale a decisão
+        nada_novo = anterior and set(motivos) <= set(anterior["motivos"])
+        itens[k] = {"motivos": motivos, "desde": anterior["desde"] if nada_novo else agora}
     novo = {"manuais": manuais, "dispensadas": dispensadas, "itens": itens}
     arq.write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
     return novo
@@ -185,8 +188,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
     ap.add_argument("caderno", type=Path, help="o PDF da prova (PV), não o do gabarito")
+    ap.add_argument("--todas", action="store_true",
+                    help="confere também as que ainda não foram revisadas (rodar antes da revisão: o revisor já vê os alertas)")
     args = ap.parse_args()
-    itens = gravar(args.pasta, conferir(args.pasta, args.caderno))["itens"]
+    itens = gravar(args.pasta, conferir(args.pasta, args.caderno, args.todas))["itens"]
     for k, item in itens.items():
         print(f"{k}: " + " | ".join(item["motivos"]))
     print(f"{len(itens)} questões contestadas em {args.pasta}.")

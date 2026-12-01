@@ -69,40 +69,31 @@
  "itens": {
   "117": {
    "motivos": [
-    "Conferência visual: a seta de equilíbrio da equação sumiu: \"TiO₂ (s) + 2 Cl₂ (g) TiCl₄ (g) + O₂ (g)\". Sugestão: Print.",
-    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+    "Conferência visual: a seta de equilíbrio da equação sumiu: \"TiO₂ (s) + 2 Cl₂ (g) TiCl₄ (g) + O₂ (g)\". Sugestão: Print."
    ],
    "desde": "2026-11-30T23:29:25"
   },
   "124": {
    "motivos": [
-    "Conferência visual: a referência \"SARTORI, E. R. …\" ficou colada no começo do enunciado. Leve: o texto continua certo; Print se quiser igual ao caderno.",
-    "a outra leitura do caderno não confirma: “0 69 v” · “1 23 v” · “1 68 v” · “falta “069v123v” perto de “3val3aq3eals168vsartorie””"
+    "Conferência visual: a referência \"SARTORI, E. R. …\" ficou colada no começo do enunciado. Leve: o texto continua certo; Print se quiser igual ao caderno."
    ],
    "desde": "2026-11-30T23:29:25"
   },
   "126": {
    "motivos": [
-    "Conferência visual: a seta de vetor sobre o \"v\" (\"a velocidade v\") sumiu. Leve; Print se quiser igual ao caderno.",
-    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+    "Conferência visual: a seta de vetor sobre o \"v\" (\"a velocidade v\") sumiu. Leve; Print se quiser igual ao caderno."
    ],
    "desde": "2026-11-30T23:29:25"
   },
   "157": {
    "motivos": [
-    "Conferência visual: alternativas desmontadas: \"F = 1,59 + T T\", \"= 1,59 F F\" (as frações T/F sumiram). Sugestão: Print.",
-    "a outra leitura do caderno não confirma: “f 1 59 t t” · “1 59 f f” · “falta “tf” perto de “159fbf159ttc159ffd159tef”” · “falta “ft” perto de “159ttc159ffd159teft159””",
-    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+    "Conferência visual: alternativas desmontadas: \"F = 1,59 + T T\", \"= 1,59 F F\" (as frações T/F sumiram). Sugestão: Print."
    ],
    "desde": "2026-11-30T23:29:25"
   },
   "172": {
    "motivos": [
-    "Conferência visual: alternativas desmontadas: \"10⁸ 102,5\", \"C 84 102,5\", \"D 99\". Sugestão: Print.",
-    "alternativa C começa com outra letra solta ('C 84 102,5')",
-    "alternativa D começa com outra letra solta ('D 99')",
-    "a outra leitura do caderno não confirma: “108 102 5” · “c 84 102 5” · “d 99” · “falta “c” perto de “akéa1005b1081025cc841025”” · “falta “10” perto de “025cc841025dd99e25102”” · “falta “25” perto de “cc841025dd99e25102””",
-    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+    "Conferência visual: alternativas desmontadas: \"10⁸ 102,5\", \"C 84 102,5\", \"D 99\". Sugestão: Print."
    ],
    "desde": "2026-11-30T23:29:25"
   },

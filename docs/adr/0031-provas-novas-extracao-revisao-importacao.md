@@ -51,6 +51,11 @@ do piloto não pegava:
   - Na primeira rodada, a conferência achou 17 questões com defeito que tinham passado na revisão e levou a
     corrigir o extrator: rascunho da redação dentro da última questão do 1º dia de 2024, enfeite da margem como
     figura (22 questões) e no print (84), denominador da última alternativa cortado no print.
+  - **Antes da revisão** (`--todas`, a partir de 2026): a conferência roda sobre todas as questões, e o revisor já
+    vê os alertas. Só motivo novo reabre uma questão reavaliada.
+- **Prova de 2026:** o PDF espaça letras ("Q U ES T Ã O 05", "A q uím ica"); os títulos se comparam sem espaços, e
+  o espaço sem largura que o pdfium inventa entre letras a menos de 1 pt é ignorado (os de verdade medem 1,2 pt ou
+  mais). Sem os microdados de 2026, as questões entram com gabarito, sem nota TRI e sem assunto.
 - **Importação** (`scripts/importar_prova_revisada.py`):
   - **Questão pendente não entra.** A opção `--sem-revisao` existe só para testar o app, avisa na saída e não deve
     gerar o pacote de dados.

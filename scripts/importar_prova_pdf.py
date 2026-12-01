@@ -27,13 +27,19 @@ TOPO_REL, BASE_REL = 56, 30     # cabeçalho e rodapé (pontos, a partir da marg
                                 # de cada caderno é medido em extrair(): o de 2025 é mais alto que o de 2024
 MARGEM_DIREITA = 12             # linha que termina a menos disso da borda da coluna foi quebrada pelo layout
 RUIDO = re.compile(r"^\*\w+\*$|ENEM\s?20\d\dENEM|^\d+$|•\s*\d+º DIA\s*•|CADERNO \d+ • ")
-CABECALHO = re.compile(r"^((?i:QUEST ?ÃO) \d{2,3}|Questões de \d{2,3} a \d{2,3}.*|LINGUAGENS, CÓDIGOS.*|CIÊNCIAS (HUMANAS|DA NATUREZA).*|"
-                       r"MATEMÁTICA E SUAS TECNOLOGIAS.*)$")
+# Os títulos se comparam SEM ESPAÇOS (sem_espaco): em 2025 veio "Quest ão"; em 2026, "Q U ES T Ã O 05" e
+# "T ex to para as Q uestõ es" (letras espaçadas no PDF).
+CABECALHO = re.compile(r"^((?i:QUESTÃO)\d{2,3}|Questõesde\d{2,3}a\d{2,3}.*|LINGUAGENS,CÓDIGOS.*|CIÊNCIAS(HUMANAS|DANATUREZA).*|"
+                       r"MATEMÁTICAESUASTECNOLOGIAS.*)$")
 
 
-FIM_DE_BLOCO = re.compile(r"^(LINGUAGENS, CÓDIGOS E SUAS TECNOLOGIAS|CIÊNCIAS HUMANAS E SUAS TECNOLOGIAS|"
-                          r"CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS|MATEMÁTICA E SUAS TECNOLOGIAS|"
-                          r"INSTRUÇÕES PARA A REDAÇÃO|Transcreva a sua Redação para a Folha de Redação\.)$")
+FIM_DE_BLOCO = re.compile(r"^(LINGUAGENS,CÓDIGOSESUASTECNOLOGIAS|CIÊNCIASHUMANASESUASTECNOLOGIAS|"
+                          r"CIÊNCIASDANATUREZAESUASTECNOLOGIAS|MATEMÁTICAESUASTECNOLOGIAS|"
+                          r"INSTRUÇÕESPARAAREDAÇÃO|PROPOSTADEREDAÇÃO|TranscrevaasuaRedaçãoparaaFolhadeRedação\.)$")
+
+
+def sem_espaco(texto: str) -> str:
+    return re.sub(r"\s+", "", texto)
 
 
 def area(pagina):
@@ -103,7 +109,12 @@ def linhas_da_regiao(tp, x0, x1, y_topo, y_base):
     letras, anterior = [], None
     for i in range(tp.count_chars()):
         l, b, r, t = tp.get_charbox(i, loose=True)  # caixa "solta": vai até onde a próxima letra começa
-        if r - l <= 0 and anterior:  # espaços gerados pelo PDF não têm posição: ficam onde a letra anterior terminou
+        if r - l <= 0 and not tp.get_text_range(i, 1).strip() and anterior and i + 1 < tp.count_chars():
+            # Espaço sem largura é o pdfium adivinhando. Em 2026 ele partia palavras ("A q uím ica", "pov os") com
+            # vãos de até 0,8 pt; os espaços de verdade medem 1,2 pt ou mais ("máxima (Tₘₐₓ)").
+            if tp.get_charbox(i + 1, loose=True)[0] - anterior[2] < 1.0:
+                continue
+        if r - l <= 0 and anterior:  # letra sem posição: fica onde a anterior terminou
             l, b, r, t = anterior[2], anterior[1], anterior[2], anterior[3]
         anterior = (l, b, r, t)
         cx, cy = (l + r) / 2, (b + t) / 2
@@ -317,17 +328,18 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
         topo, base = faixa_util(pagina)
         for ci, (x0, x1) in enumerate(colunas(pagina)):
             for y, xi, xf, texto, _ in linhas_da_regiao(tp, x0, x1, topo + 30, base):
-                if "opção espanhol" in texto:
+                texto = sem_espaco(texto)
+                if "opçãoespanhol" in texto:
                     idioma = "espanhol"
-                elif "opção inglês" in texto:
+                elif "opçãoinglês" in texto:
                     idioma = "ingles"
-                comum = re.match(r"Texto para as Quest.es de (\d{2,3}) a (\d{2,3})", texto)
+                comum = re.match(r"TextoparaasQuest.esde(\d{2,3})a(\d{2,3})", texto)
                 if comum:  # texto de várias questões: vira print e entra no começo de cada uma (ver o fim de extrair)
                     marcas.append({"n": int(comum.group(1)), "ate": int(comum.group(2)), "idioma": "comum",
                                    "pagina": np_, "coluna": ci, "y": y})
                 if FIM_DE_BLOCO.match(texto):  # título de área ou página da redação: a questão anterior termina aqui
                     marcas.append({"n": 0, "idioma": "fim", "pagina": np_, "coluna": ci, "y": y})
-                m = re.match(r"QUEST ?ÃO (\d{2,3})", texto, re.I)  # 2025: "Quest ão", em versalete
+                m = re.match(r"QUESTÃO(\d{2,3})", texto, re.I)
                 if m:
                     n = int(m.group(1))
                     marcas.append({"n": n, "idioma": idioma if n <= 5 else "", "pagina": np_, "coluna": ci, "y": y})
@@ -362,7 +374,7 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
             enfeites = [b for b in caixas if enfeite(pagina, b)]  # passavam como figura (achado na conferência)
             caixas = [b for b in caixas if b not in enfeites]
             texto_util = [ln for ln in linhas_da_regiao(tp, x0, x1, y_topo, y_base)  # sem rodapé e cabeçalho (logotipos)
-                          if ln[4] or not (RUIDO.search(ln[3]) or CABECALHO.match(ln[3]))]
+                          if ln[4] or not (RUIDO.search(ln[3]) or CABECALHO.match(sem_espaco(ln[3])))]
             if limites and not texto_util:  # continuação sem texto: a questão acabou (a última iria até a contracapa)
                 break
             desenhos += desenhos_no_texto(pagina, texto_util, caixas, x0, x1)
@@ -385,14 +397,14 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
             for ln in linhas:
                 dentro = any(b[0] - 1 <= ln[1] and ln[2] <= b[2] + 1 and b[1] - 1 <= ln[0] <= b[3] + 1 for b in caixas)
                 # Alternativa nunca é ruído: "A 1" vira só "1", que pareceria número de página.
-                if not dentro and (ln[4] or (not RUIDO.search(ln[3]) and not CABECALHO.match(ln[3]))):
+                if not dentro and (ln[4] or (not RUIDO.search(ln[3]) and not CABECALHO.match(sem_espaco(ln[3])))):
                     entradas.append((ln[0], ("texto", ln[3], ln[2], ln[4], ln[1], base_x, x1)))
             for b in caixas:
                 nome = f"{m['n']:03d}{m['idioma'][:2]}-{len(figuras) + 1}.png"
                 escala = 2.5
                 esq, base_p, dir_, topo_p = area(pagina)  # o recorte é medido a partir das bordas da área impressa
-                imagem = pagina.render(scale=escala, crop=(b[0] - esq - 2, b[1] - base_p - 2, dir_ - b[2] - 2,
-                                                          topo_p - b[3] - 2)).to_pil()
+                imagem = sem_lascas(pagina.render(scale=escala, crop=(b[0] - esq - 2, b[1] - base_p - 2, dir_ - b[2] - 2,
+                                                                     topo_p - b[3] - 2)).to_pil())
                 imagem.save(saida / nome, optimize=True)
                 figuras.append(nome)
                 # Texto de dentro da figura (tabela, rótulos de gráfico) vira a descrição: leitor de tela lê (ADR 0005).
@@ -469,6 +481,21 @@ def recortar_prints(pdf, saida: Path, q: dict, trechos) -> list[str]:
         img.save(saida / nome, optimize=True)
         prints.append(nome)
     return prints
+
+
+def sem_lascas(img):
+    """Apaga a lasca de texto vizinho que encosta no topo ou na base da figura: até 6 px de tinta colados na borda,
+    com um vão branco depois (a perna do "g" da linha de cima, meia linha de "Disponível em" embaixo). A figura tem
+    5 px de folga em volta, então tinta na borda veio de fora dela."""
+    cinza = img.convert("L")
+    w, h = cinza.size
+    tinta = [cinza.crop((0, y, w, y + 1)).getextrema()[0] < 110 for y in range(h)]
+    for ordem in (range(h), range(h - 1, -1, -1)):
+        ys = list(ordem)
+        n = next((i for i, y in enumerate(ys) if not tinta[y]), len(ys))  # altura da tinta colada na borda
+        if 0 < n <= 6 and n < len(ys):
+            img.paste("white", (0, min(ys[0], ys[n - 1]), w, max(ys[0], ys[n - 1]) + 1))
+    return img
 
 
 def sem_faixa_clara(img):

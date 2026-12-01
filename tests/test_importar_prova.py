@@ -98,6 +98,13 @@ class Conferencia(unittest.TestCase):
             c["manuais"] = {"8": ["Conferência visual: figura cortada"]}
             (pasta / "contestacao.json").write_text(json.dumps(c), encoding="utf-8")
             self.assertEqual(sorted(gravar(pasta, {"6": ["falta “x”"], "7": ["alarme falso"]})["itens"]), ["6", "8"])
+            # Motivo que some (a questão virou print) não reabre; motivo novo reabre
+            self.assertEqual(gravar(pasta, {})["itens"]["8"]["desde"], gravar(pasta, {})["itens"]["8"]["desde"])
+            c = json.loads((pasta / "contestacao.json").read_text(encoding="utf-8"))
+            c["itens"]["8"]["desde"] = "2000-01-01T00:00:00"
+            (pasta / "contestacao.json").write_text(json.dumps(c), encoding="utf-8")
+            self.assertEqual(gravar(pasta, {})["itens"]["8"]["desde"], "2000-01-01T00:00:00")
+            self.assertNotEqual(gravar(pasta, {"8": ["novo"]})["itens"]["8"]["desde"], "2000-01-01T00:00:00")
 
     def test_contestada_volta_a_ser_pendente_ate_nova_decisao(self):
         contestacao = {"itens": {"6": {"motivos": ["m"], "desde": "2026-11-30T10:00:00"}}}
