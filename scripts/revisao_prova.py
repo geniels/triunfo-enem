@@ -38,6 +38,14 @@ def sem_texto(q: dict) -> str:
     return ""
 
 
+def decisao_valida(revisao: dict, contestacao: dict, k: str) -> str | None:
+    """A decisão da questão, ou None se ela está pendente: sem decisão, ou contestada pela conferência
+    (scripts/conferir_revisao.py) depois da última decisão. A página de revisão segue a mesma regra."""
+    d = revisao.get(k, {})
+    item = contestacao.get("itens", {}).get(k)
+    return None if item and d.get("em", "") < item["desde"] else d.get("decisao")
+
+
 def gravar_decisao(pasta: Path, dados: dict) -> dict:
     """Grava uma decisão em revisao.json (arquivo temporário + troca: um Ctrl+C não deixa o arquivo pela metade)."""
     if dados.get("decisao") not in DECISOES or not isinstance(dados.get("chave"), str):
@@ -58,11 +66,12 @@ class Revisao(SimpleHTTPRequestHandler):
             return
         try:
             tamanho = int(self.headers.get("Content-Length", 0))
-            revisao = gravar_decisao(Path(self.directory), json.loads(self.rfile.read(min(tamanho, 10_000))))
+            dados = json.loads(self.rfile.read(min(tamanho, 10_000)))
+            revisao = gravar_decisao(Path(self.directory), dados)
         except ValueError as e:  # inclui JSON inválido
             self.send_error(400, str(e))
             return
-        corpo = json.dumps({"revisadas": len(revisao)}).encode()
+        corpo = json.dumps({"revisadas": len(revisao), "em": revisao[dados["chave"]]["em"]}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(corpo)))
@@ -93,6 +102,9 @@ h1 { margin: .2rem 0 .5rem; font-size: 1.4rem; }
 .alternativas li.certa { border: 2px solid #157a3f; background: #e5f5eb; }
 .alternativas li.certa::after { content: " (gabarito)"; color: #157a3f; font-weight: 700; }
 .avisos { color: #9a3412; font-weight: 700; }
+.contestada { border: 2px solid #7c3aed; background: #f5f3ff; border-radius: 8px; padding: .4rem .8rem; color: #3b0764;
+  overflow-wrap: anywhere; }  /* os motivos citam trechos longos sem espaço */
+.contestada ul { margin: .3rem 0 0; padding-left: 1.2rem; }
 .enunciado { font-weight: 600; }
 .decisao { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 .decisao button { font: inherit; padding: .5rem 1rem; border-radius: 8px; border: 2px solid #4b5563; background: #fff; cursor: pointer; }
@@ -107,7 +119,8 @@ h1 { margin: .2rem 0 .5rem; font-size: 1.4rem; }
   <p><b id="progresso"></b> · <label><input type="checkbox" id="pendentes"> mostrar só as pendentes</label></p>
   <p>Compare com o caderno à esquerda. <b>Texto</b>: a versão em texto está fiel. <b>Print</b>: a questão entra como
   imagem do caderno (use quando o texto tiver qualquer erro). <b>Fora</b>: não entra no banco.
-  Questões com borda laranja têm aviso do extrator: confira o texto com mais cuidado.</p>
+  Questões com borda laranja têm aviso do extrator: confira o texto com mais cuidado. Questões com a caixa roxa
+  "Contestada" foram questionadas pela conferência (scripts/conferir_revisao.py): leia o motivo e decida de novo.</p>
 </div>
 <div id="lista"></div>
 <script src="markdown.js"></script>
@@ -128,18 +141,25 @@ function previa(q, modo) {
       <b>${a.letra}</b> ${markdown(a.texto)}</li>`).join("")}</ol>`;
 }
 
-// "Texto" gravado antes do bloqueio não vale: a questão volta a ficar pendente
-const decidida = (q) => { const d = revisao[q.chave]?.decisao; return d === "texto" && q.sem_texto ? undefined : d; };
+// Pendente: sem decisão, "Texto" onde o texto está bloqueado, ou contestada depois da decisão (decisao_valida no .py)
+const decidida = (q) => {
+  const r = revisao[q.chave];
+  if (!r || (r.decisao === "texto" && q.sem_texto) || (q.contestacao && (r.em || "") < q.contestacao.desde)) return undefined;
+  return r.decisao;
+};
 
 function cartao(q) {
   const d = decidida(q);
-  // Pendente mostra o texto (é ele que se julga; o print é igual ao recorte à esquerda), salvo se Texto está bloqueado
-  const modo = d === "print" || (!d && q.sem_texto) ? "print" : "texto";
+  // Pendente mostra o texto (é ele que se julga; o print é igual ao recorte à esquerda), salvo se Texto está bloqueado;
+  // contestada mostra o que tinha sido decidido (o print corrigido, o texto com defeito)
+  const modo = (d ?? (q.sem_texto ? "print" : revisao[q.chave]?.decisao)) === "print" ? "print" : "texto";
   return `<section class="q ${q.avisos.length ? "aviso" : ""}" aria-labelledby="t-${esc(q.chave)}">
     <h2 id="t-${esc(q.chave)}">Questão ${q.numero}${q.idioma ? " (" + q.idioma + ")" : ""} · página ${q.pagina} ·
       gabarito ${esc(q.gabarito ?? "anulada")} · ${d ? "revisada: " + NOMES[d] : "pendente"}</h2>
     <div class="original">${q.originais.map((o) => `<img src="${esc(o)}" alt="Recorte do caderno">`).join("")}</div>
     <div class="extraida">
+      ${q.contestacao ? `<div class="contestada"><b>Contestada pela conferência${decidida(q) ? " (já reavaliada)" : ""}:</b>
+        <ul>${q.contestacao.motivos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>` : ""}
       ${q.avisos.length ? `<p class="avisos">Aviso: ${q.avisos.map(esc).join("; ")}</p>` : ""}
       <p class="estado">Como fica no app (${modo === "print" ? "print do caderno" : "texto"}):</p>
       ${previa(q, modo)}
@@ -174,7 +194,7 @@ document.getElementById("lista").onclick = async (e) => {
     b.parentElement.querySelector(".estado").textContent = "Não gravou: deixe o revisao_prova.py aberto no terminal.";
     return;
   }
-  revisao[k] = { decisao };
+  revisao[k] = { decisao, em: (await r.json()).em };  // a hora conta para reavaliar uma contestada
   b.closest("section").outerHTML = cartao(questoes.find((q) => q.chave === k));
   progresso();
   document.querySelector(`[data-chave="${CSS.escape(k)}"][data-decisao="${decisao}"]`)?.focus();
@@ -188,7 +208,10 @@ def gerar(pasta: Path, gabarito_pdf: Path, dia: int) -> list[dict]:
     ano = int(gabarito_pdf.name[:4])
     gab = ler_gabarito(gabarito_pdf.read_bytes(), dia)["gabarito"]
     questoes = json.loads((pasta / "questoes.json").read_text(encoding="utf-8"))
+    arq = pasta / "contestacao.json"
+    contestacao = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
     for q in questoes:
+        q["contestacao"] = contestacao.get("itens", {}).get(chave(q))
         g = gab.get(str(q["numero"]))
         q["gabarito"] = g.get(q["idioma"] or "ingles") if isinstance(g, dict) else g
         q["chave"] = chave(q)

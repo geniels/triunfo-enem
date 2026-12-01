@@ -35,6 +35,22 @@ do piloto não pegava:
     2º dia de 2024, 10 de 11 questões com esse aviso saíram desmontadas em texto.
   - A prévia de uma questão pendente mostra **o texto**, que é o que se julga. No começo ela mostrava o print das
     questões com aviso, igual ao recorte, e algumas foram marcadas como Texto sem que o texto aparecesse.
+- **Conferência depois da revisão** (`scripts/conferir_revisao.py`), pedida pelo autor ("sou humano, humano erra"):
+  - **Outra biblioteca lê o caderno de novo** (pypdf; a extração usa pypdfium2) e compara, letra a letra e na ordem,
+    cada questão aprovada como Texto: letra, número ou trecho perdido, palavras fora de ordem, sobra no começo ou no
+    fim. Com 2.622 erros simulados em questões corretas (letra, número ou trecho perdido, palavras trocadas, palavra
+    partida), pegou todos.
+  - **Sinais de texto desmontado:** alternativas iguais, letra de alternativa solta, caractere ilegível,
+    pontuação depois de um espaço vazio.
+  - **Prints:** confere se o recorte começa logo depois do cabeçalho e termina antes da próxima questão.
+  - **Conferência visual:** os alarmes e todas as figuras das questões em texto (110) foram olhados ao lado do
+    caderno. O que se confirmou entra como motivo escrito ("manuais"); alarme falso conferido sai da lista, com o
+    porquê ("dispensadas"). Tudo fica em `provas/<ano>-d<dia>/contestacao.json`, **versionado**.
+  - **Questão contestada volta a ficar pendente** até o revisor decidir de novo (a página mostra o motivo numa caixa
+    roxa); a importação recusa as que não foram reavaliadas.
+  - Na primeira rodada, a conferência achou 17 questões com defeito que tinham passado na revisão e levou a
+    corrigir o extrator: rascunho da redação dentro da última questão do 1º dia de 2024, enfeite da margem como
+    figura (22 questões) e no print (84), denominador da última alternativa cortado no print.
 - **Importação** (`scripts/importar_prova_revisada.py`):
   - **Questão pendente não entra.** A opção `--sem-revisao` existe só para testar o app, avisa na saída e não deve
     gerar o pacote de dados.

@@ -25,7 +25,7 @@ from app.db import DATA_DIR, conectar, criar_tabelas, id_questao  # noqa: E402
 from importar_enem_dev import area_oficial  # noqa: E402
 from importar_gabaritos import ler_gabarito  # noqa: E402
 from importar_prova_pdf import como_print  # noqa: E402
-from revisao_prova import chave, sem_texto  # noqa: E402
+from revisao_prova import chave, decisao_valida, sem_texto  # noqa: E402
 
 IMAGEM = re.compile(r"\]\(/imagens/([^()\s]+)\)")
 
@@ -49,6 +49,8 @@ def importar(pasta: Path, gabarito_pdf: Path, dia: int, dados: Path = DATA_DIR, 
     questoes = json.loads((pasta / "questoes.json").read_text(encoding="utf-8"))
     arq = pasta / "revisao.json"
     revisao = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    arq = pasta / "contestacao.json"
+    contestacao = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
     con = conectar(dados)
     criar_tabelas(con)
     (dados / "imagens").mkdir(exist_ok=True)
@@ -56,7 +58,7 @@ def importar(pasta: Path, gabarito_pdf: Path, dia: int, dados: Path = DATA_DIR, 
     with con:
         for q in questoes:
             qid = id_questao(ano, q["numero"], q["idioma"])
-            decisao = revisao.get(chave(q), {}).get("decisao")
+            decisao = decisao_valida(revisao, contestacao, chave(q))  # contestada e não reavaliada = pendente
             if not decisao and sem_revisao:  # só para testar o app: usa a sugestão do extrator
                 decisao = "print" if q["print"] else "texto"
             g = gab.get(str(q["numero"]))

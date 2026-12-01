@@ -1,0 +1,41 @@
+{
+ "manuais": {
+  "24": [
+   "Conferência visual: a figura termina com meia linha de \"Disponível em…\" cortada embaixo. Sugestão: Print."
+  ]
+ },
+ "dispensadas": {
+  "22": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: antes do começo da questão o caderno tem “122307202512321323072025123213”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "34": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: antes do começo da questão o caderno tem “162307202512322123072025123221”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "38": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “1” · “2” · “3” · “4” · “5” · “6”"
+   ],
+   "por que": "conferido: são os números de linha do próprio caderno, que a outra leitura põe em outro lugar"
+  },
+  "42": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “antes do começo da questão o caderno tem “paraexprefeitoseexgovernadores””"
+   ],
+   "por que": "conferido: o quadro da figura é lido pela outra biblioteca antes do cabeçalho; nada falta"
+  }
+ },
+ "itens": {
+  "24": {
+   "motivos": [
+    "Conferência visual: a figura termina com meia linha de \"Disponível em…\" cortada embaixo. Sugestão: Print."
+   ],
+   "desde": "2026-11-30T23:29:17"
+  }
+ }
+}

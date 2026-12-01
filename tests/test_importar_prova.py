@@ -9,9 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 try:
     from PIL import Image, ImageDraw
 
-    from importar_prova_pdf import aparar_bordas, texto_plano
+    from conferir_revisao import diferencas, gravar, inteira, palavras, perdas, sinais
+    from importar_prova_pdf import aparar_bordas, sem_faixa_clara, texto_plano
     from importar_prova_revisada import preparar
-    from revisao_prova import gravar_decisao
+    from revisao_prova import decisao_valida, gravar_decisao
 except ImportError:  # pypdfium2 e Pillow não estão no instalador nem na CI
     texto_plano = None
 
@@ -40,6 +41,72 @@ class Extrator(unittest.TestCase):
         tinta = Image.new("L", (200, 100), 0)
         ImageDraw.Draw(tinta).rectangle((10, 10, 199, 90), fill=255)
         self.assertEqual(aparar_bordas(tinta), (10, 10, 200, 91))
+
+
+    def test_faixa_clara_da_margem_sai_e_conteudo_fica(self):
+        img = Image.new("RGB", (300, 100), "white")
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, 29, 99), fill=(190, 230, 250))  # o enfeite claro encostado na borda
+        d.rectangle((60, 20, 200, 30), fill=(30, 30, 30))  # o texto, depois de um vão
+        limpa = sem_faixa_clara(img.copy())
+        self.assertEqual(limpa.getpixel((10, 50)), (255, 255, 255))
+        self.assertEqual(limpa.getpixel((100, 25)), (30, 30, 30))
+        escuro = Image.new("RGB", (300, 100), "white")
+        ImageDraw.Draw(escuro).rectangle((0, 0, 29, 99), fill=(30, 30, 30))  # algo escuro na borda não é enfeite
+        self.assertEqual(sem_faixa_clara(escuro.copy()).getpixel((10, 50)), (30, 30, 30))
+
+
+QUESTAO_CONF = {"prefixo": "", "contexto": "A árvore das folhas verdes cresce perto do rio.", "introducao": "Ela é",
+                "alternativas": [{"letra": x, "texto": t} for x, t in zip("ABCDE", ["alta.", "baixa.", "larga.",
+                                                                                   "fina.", "velha."])]}
+CADERNO = "".join(palavras("QUESTÃO 12 " + inteira(QUESTAO_CONF) + " QUESTÃO 13 Outra questão"))
+
+
+@unittest.skipUnless(texto_plano, "precisa de requirements-dev.txt")
+class Conferencia(unittest.TestCase):
+    """A segunda opinião sobre a revisão (conferir_revisao.py): o texto aprovado contra outra leitura do caderno."""
+
+    def achados(self, **mudanca):
+        q = {**QUESTAO_CONF, **mudanca}
+        trechos = [q["contexto"], q["introducao"]] + [a["texto"] for a in q["alternativas"]]
+        return diferencas(trechos, CADERNO) + perdas(inteira(q), CADERNO)
+
+    def test_texto_fiel_passa(self):
+        self.assertEqual(self.achados(), [])
+
+    def test_erros_de_extracao_sao_pegos(self):
+        self.assertTrue(self.achados(contexto="A árvore da folhas verdes cresce perto do rio."))  # letra perdida
+        self.assertTrue(self.achados(contexto="A árvore das verdes folhas cresce perto do rio."))  # ordem trocada
+        self.assertTrue(self.achados(contexto="A árvore das folhas verdes perto do rio."))  # palavra perdida
+        alts = [dict(a) for a in QUESTAO_CONF["alternativas"]]
+        alts[4]["texto"] = "velh."  # no fim da questão
+        self.assertTrue(self.achados(alternativas=alts))
+
+    def test_sinais_sem_alarme_falso(self):
+        q = {**QUESTAO_CONF, "contexto": "A escala é 1 : 200."}
+        q["alternativas"] = [{"letra": x, "texto": t} for x, t in zip("ABCDE", ["f < g", "f > g", "f = g", "g", "f"])]
+        self.assertEqual(sinais(q), [])
+        q["alternativas"] = [{"letra": x, "texto": "d Q d R"} for x in "ABCDE"]
+        self.assertTrue(sinais(q))
+
+    def test_contestacao_guarda_desde_e_respeita_dispensa(self):
+        with tempfile.TemporaryDirectory() as d:
+            pasta = Path(d)
+            primeira = gravar(pasta, {"6": ["falta “x”"], "7": ["alarme falso"]})["itens"]
+            self.assertEqual(gravar(pasta, {"6": ["falta “x”"], "7": ["alarme falso"]})["itens"]["6"]["desde"],
+                             primeira["6"]["desde"])  # rodar de novo não reabre
+            c = json.loads((pasta / "contestacao.json").read_text(encoding="utf-8"))
+            c["dispensadas"] = {"7": {"motivos": ["alarme falso"], "por que": "conferido"}}
+            c["manuais"] = {"8": ["Conferência visual: figura cortada"]}
+            (pasta / "contestacao.json").write_text(json.dumps(c), encoding="utf-8")
+            self.assertEqual(sorted(gravar(pasta, {"6": ["falta “x”"], "7": ["alarme falso"]})["itens"]), ["6", "8"])
+
+    def test_contestada_volta_a_ser_pendente_ate_nova_decisao(self):
+        contestacao = {"itens": {"6": {"motivos": ["m"], "desde": "2026-11-30T10:00:00"}}}
+        self.assertIsNone(decisao_valida({"6": {"decisao": "texto", "em": "2026-11-29T10:00:00"}}, contestacao, "6"))
+        self.assertEqual(decisao_valida({"6": {"decisao": "print", "em": "2026-11-30T11:00:00"}}, contestacao, "6"),
+                         "print")
+        self.assertEqual(decisao_valida({"7": {"decisao": "texto", "em": "x"}}, contestacao, "7"), "texto")
 
 
 @unittest.skipUnless(texto_plano, "precisa de requirements-dev.txt")

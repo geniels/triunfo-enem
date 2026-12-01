@@ -1,0 +1,35 @@
+{
+ "manuais": {
+  "5-ingles": [
+   "Conferência visual: a figura leva junto o cabeçalho \"QUESTÃO 05\" e a faixa azul do título; no app o número apareceria duas vezes. Sugestão: Print."
+  ],
+  "36": [
+   "Conferência visual: as fotos saem em ordem trocada (a de Modigliani, Texto II, vem primeiro) e as legendas das duas esculturas ficam intercaladas linha a linha. Sugestão: Print."
+  ],
+  "90": [
+   "Conferência visual: a extração antiga levava o rascunho da redação dentro da alternativa E (texto e print). Já foi corrigido; confira a versão nova antes de decidir de novo."
+  ]
+ },
+ "dispensadas": {},
+ "itens": {
+  "5-ingles": {
+   "motivos": [
+    "Conferência visual: a figura leva junto o cabeçalho \"QUESTÃO 05\" e a faixa azul do título; no app o número apareceria duas vezes. Sugestão: Print."
+   ],
+   "desde": "2026-11-30T23:28:55"
+  },
+  "36": {
+   "motivos": [
+    "Conferência visual: as fotos saem em ordem trocada (a de Modigliani, Texto II, vem primeiro) e as legendas das duas esculturas ficam intercaladas linha a linha. Sugestão: Print.",
+    "a outra leitura do caderno não confirma: “as duas leituras não seguem a mesma ordem (“modiglianiacabeçademulhercirca19101911es”): conferir com o caderno”"
+   ],
+   "desde": "2026-11-30T23:28:55"
+  },
+  "90": {
+   "motivos": [
+    "Conferência visual: a extração antiga levava o rascunho da redação dentro da alternativa E (texto e print). Já foi corrigido; confira a versão nova antes de decidir de novo."
+   ],
+   "desde": "2026-11-30T23:28:55"
+  }
+ }
+}

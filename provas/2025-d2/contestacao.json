@@ -1,0 +1,123 @@
+{
+ "manuais": {
+  "117": [
+   "Conferência visual: a seta de equilíbrio da equação sumiu: \"TiO₂ (s) + 2 Cl₂ (g) TiCl₄ (g) + O₂ (g)\". Sugestão: Print."
+  ],
+  "124": [
+   "Conferência visual: a referência \"SARTORI, E. R. …\" ficou colada no começo do enunciado. Leve: o texto continua certo; Print se quiser igual ao caderno."
+  ],
+  "126": [
+   "Conferência visual: a seta de vetor sobre o \"v\" (\"a velocidade v\") sumiu. Leve; Print se quiser igual ao caderno."
+  ],
+  "157": [
+   "Conferência visual: alternativas desmontadas: \"F = 1,59 + T T\", \"= 1,59 F F\" (as frações T/F sumiram). Sugestão: Print."
+  ],
+  "172": [
+   "Conferência visual: alternativas desmontadas: \"10⁸ 102,5\", \"C 84 102,5\", \"D 99\". Sugestão: Print."
+  ],
+  "178": [
+   "Conferência visual: o print antigo cortava o denominador \"216\" da alternativa E. Já foi corrigido; confira o print novo."
+  ],
+  "180": [
+   "Conferência visual: a figura sai com o círculo \"2\" cortado na borda direita. Sugestão: Print."
+  ]
+ },
+ "dispensadas": {
+  "107": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “equestão108para”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "119": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “e020325az9enem2”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "127": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “equestão128ares”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "130": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: antes do começo da questão o caderno tem “ipamentoseletrônicosdomésticos”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "137": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “a3090b36100c401”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "163": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: antes do começo da questão o caderno tem “262407202519033924072025190339”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "170": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: antes do começo da questão o caderno tem “302407202519034324072025190343”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  }
+ },
+ "itens": {
+  "117": {
+   "motivos": [
+    "Conferência visual: a seta de equilíbrio da equação sumiu: \"TiO₂ (s) + 2 Cl₂ (g) TiCl₄ (g) + O₂ (g)\". Sugestão: Print.",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "124": {
+   "motivos": [
+    "Conferência visual: a referência \"SARTORI, E. R. …\" ficou colada no começo do enunciado. Leve: o texto continua certo; Print se quiser igual ao caderno.",
+    "a outra leitura do caderno não confirma: “0 69 v” · “1 23 v” · “1 68 v” · “falta “069v123v” perto de “3val3aq3eals168vsartorie””"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "126": {
+   "motivos": [
+    "Conferência visual: a seta de vetor sobre o \"v\" (\"a velocidade v\") sumiu. Leve; Print se quiser igual ao caderno.",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "157": {
+   "motivos": [
+    "Conferência visual: alternativas desmontadas: \"F = 1,59 + T T\", \"= 1,59 F F\" (as frações T/F sumiram). Sugestão: Print.",
+    "a outra leitura do caderno não confirma: “f 1 59 t t” · “1 59 f f” · “falta “tf” perto de “159fbf159ttc159ffd159tef”” · “falta “ft” perto de “159ttc159ffd159teft159””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "172": {
+   "motivos": [
+    "Conferência visual: alternativas desmontadas: \"10⁸ 102,5\", \"C 84 102,5\", \"D 99\". Sugestão: Print.",
+    "alternativa C começa com outra letra solta ('C 84 102,5')",
+    "alternativa D começa com outra letra solta ('D 99')",
+    "a outra leitura do caderno não confirma: “108 102 5” · “c 84 102 5” · “d 99” · “falta “c” perto de “akéa1005b1081025cc841025”” · “falta “10” perto de “025cc841025dd99e25102”” · “falta “25” perto de “cc841025dd99e25102””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "178": {
+   "motivos": [
+    "Conferência visual: o print antigo cortava o denominador \"216\" da alternativa E. Já foi corrigido; confira o print novo.",
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “125216questão17”"
+   ],
+   "desde": "2026-11-30T23:29:25"
+  },
+  "180": {
+   "motivos": [
+    "Conferência visual: a figura sai com o círculo \"2\" cortado na borda direita. Sugestão: Print."
+   ],
+   "desde": "2026-11-30T23:29:25"
+  }
+ }
+}

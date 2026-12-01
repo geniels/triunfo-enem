@@ -33,7 +33,7 @@ CABECALHO = re.compile(r"^((?i:QUEST ?ÃO) \d{2,3}|Questões de \d{2,3} a \d{2,3
 
 FIM_DE_BLOCO = re.compile(r"^(LINGUAGENS, CÓDIGOS E SUAS TECNOLOGIAS|CIÊNCIAS HUMANAS E SUAS TECNOLOGIAS|"
                           r"CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS|MATEMÁTICA E SUAS TECNOLOGIAS|"
-                          r"INSTRUÇÕES PARA A REDAÇÃO)$")
+                          r"INSTRUÇÕES PARA A REDAÇÃO|Transcreva a sua Redação para a Folha de Redação\.)$")
 
 
 def area(pagina):
@@ -173,6 +173,15 @@ def linhas_da_regiao(tp, x0, x1, y_topo, y_base):
                 texto = texto[1:].strip()
             saida.append((ln[0][0], ln[0][1], max(c[2] for c in ln), re.sub(r"\s+", " ", texto), alt))
     return saida
+
+
+def enfeite(pagina, b) -> bool:
+    """Enfeite da página (a onda azul no canto das colunas de 2024): pequeno e sem nenhum traço escuro."""
+    if b[2] - b[0] > 60 or b[3] - b[1] > 60:
+        return False
+    esq, base_p, dir_, topo_p = area(pagina)
+    img = pagina.render(scale=1, crop=(b[0] - esq, b[1] - base_p, dir_ - b[2], topo_p - b[3])).to_pil().convert("L")
+    return img.getextrema()[0] > 128
 
 
 def figuras_da_regiao(pagina, x0, x1, y_topo, y_base):
@@ -350,6 +359,8 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
             x0, x1 = colunas(pagina)[c]
             tp = pagina.get_textpage()
             caixas = figuras_da_regiao(pagina, x0, x1, y_topo, y_base)
+            enfeites = [b for b in caixas if enfeite(pagina, b)]  # passavam como figura (achado na conferência)
+            caixas = [b for b in caixas if b not in enfeites]
             texto_util = [ln for ln in linhas_da_regiao(tp, x0, x1, y_topo, y_base)  # sem rodapé e cabeçalho (logotipos)
                           if ln[4] or not (RUIDO.search(ln[3]) or CABECALHO.match(ln[3]))]
             if limites and not texto_util:  # continuação sem texto: a questão acabou (a última iria até a contracapa)
@@ -366,7 +377,7 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
                     l, b, r, t = o.get_bounds()
                     cx, cy = (l + r) / 2, (b + t) / 2
                     if r - l > 40 and x0 <= cx <= x1 and y_base <= cy <= y_topo and not any(
-                            c[0] - 2 <= cx <= c[2] + 2 and c[1] - 2 <= cy <= c[3] + 2 for c in caixas):
+                            c[0] - 2 <= cx <= c[2] + 2 and c[1] - 2 <= cy <= c[3] + 2 for c in caixas + enfeites):
                         perdidas += 1
             entradas = []
             linhas = linhas_da_regiao(tp, x0, x1, y_topo, y_base)
@@ -390,7 +401,14 @@ def extrair(pdf_path: Path, saida: Path, primeira=1, ultima=180) -> list[dict]:
                 entradas.append((b[3], ("figura", f"![{descricao}](/imagens/{nome})")))
             # Onde termina o conteúdo deste trecho (o print não leva linha separadora nem contracapa)
             fundos = [e[1][0] == "texto" and e[0] - 7 for e in entradas] + [b[1] for b in caixas]
-            limites.append((y_topo, min(f for f in fundos if f is not False)) if entradas else None)
+            fundo = min((f for f in fundos if f is not False), default=None)
+            # Número solto logo abaixo do conteúdo é denominador de fração, não número de página: antes, o print
+            # cortava o "216" de "125/216" na última alternativa (achado na conferência).
+            # Dígito não tem perna: o print corta 3 pt abaixo deste limite, ou seja, 4 pt abaixo do meio do número,
+            # rente à base dele. Na 171 de 2024, o cabeçalho da questão seguinte começa menos de 2 pt depois.
+            soltos = [ln[0] - 1 for ln in linhas
+                      if fundo is not None and re.fullmatch(r"\d+", ln[3]) and fundo - 25 <= ln[0] - 1 < fundo]
+            limites.append((y_topo, min([fundo] + soltos)) if entradas else None)
             entradas.sort(key=lambda e: -e[0])
             itens += [e[1] for e in entradas]
         blocos = montar_paragrafos(itens)
@@ -439,6 +457,7 @@ def recortar_prints(pdf, saida: Path, q: dict, trechos) -> list[str]:
         if i == 0:
             y_topo -= 15  # começa abaixo de "QUESTÃO NN": o app mostra o número
         img = pagina.render(scale=2, crop=(x0 - esq, max(y_base - 3 - base_p, 0), dir_ - x1, max(topo_p - y_topo, 0))).to_pil()
+        img = sem_faixa_clara(img)
         caixa = aparar_bordas(ImageOps.invert(img.convert("L")).point(lambda v: 255 if v > 24 else 0))
         if not caixa:  # trecho em branco (a questão terminou no fim da coluna)
             continue
@@ -450,6 +469,21 @@ def recortar_prints(pdf, saida: Path, q: dict, trechos) -> list[str]:
         img.save(saida / nome, optimize=True)
         prints.append(nome)
     return prints
+
+
+def sem_faixa_clara(img):
+    """Apaga o enfeite claro da margem (a faixa e a onda azul de 2024) quando ele encosta na borda esquerda ou direita
+    do print: até 60 px de largura, nada escuro nele (o texto fica abaixo de 100) e um vão branco antes do conteúdo."""
+    cinza = img.convert("L")
+    w, h = cinza.size
+    minimos = [cinza.crop((x, 0, x + 1, h)).getextrema()[0] for x in range(w)]  # o mais escuro de cada coluna de pixels
+    for colunas_ in (range(w), range(w - 1, -1, -1)):
+        xs = list(colunas_)
+        n = next((i for i, x in enumerate(xs) if minimos[x] >= 250), None)  # primeira coluna toda branca
+        if n is None or n > 60 or any(minimos[x] < 100 for x in xs[:n]):
+            continue
+        img.paste("white", (min(xs[0], xs[n]), 0, max(xs[0], xs[n]) + 1, h))
+    return img
 
 
 def aparar_bordas(tinta):

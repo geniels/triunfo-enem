@@ -1,0 +1,112 @@
+{
+ "manuais": {
+  "113": [
+   "Conferência visual: a figura invade a coluna vizinha e leva um pedaço do texto da questão 114. Sugestão: Print."
+  ],
+  "148": [
+   "Conferência visual: alternativas desmontadas: letra repetida (\"A a = 20\"), \"b =\" vazio, frações e expoentes perdidos. Sugestão: Print."
+  ],
+  "152": [
+   "Conferência visual: a figura sai cortada à direita (\"2010\") e embaixo (meia linha de \"Disponível em\"). Sugestão: Print."
+  ],
+  "166": [
+   "Conferência visual: as cinco alternativas ficam iguais, \"d Q d R\": as frações sumiram. Sugestão: Print."
+  ],
+  "167": [
+   "Conferência visual: o texto diz \"3 polegadas\" e \"4 polegadas\"; o caderno diz 3 ½ e 4 5/6. Sugestão: Print."
+  ],
+  "171": [
+   "Conferência visual: o print antigo cortava o denominador \"4\" da alternativa E. Já foi corrigido; confira o print novo."
+  ]
+ },
+ "dispensadas": {
+  "112": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “e020325az7enem2”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "118": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “ca5po43ohshaq5ca2aq3po43aqh2oldesmineralizaçãomineralização” perto de “açãodecáriesousodecremed””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela ou figura, que entra como imagem"
+  },
+  "121": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “e020325az10enem”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "131": {
+   "motivos": [
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “equestão132umac”"
+   ],
+   "por que": "conferido: o print mostra a questão inteira (o que vem depois é a próxima questão, o rodapé ou o carimbo de data da página)"
+  },
+  "139": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “lojaspreçosdoscomponentesrxyi300100ii200400” perto de “naslojasieiieleconfeccio””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela ou figura, que entra como imagem"
+  },
+  "150": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “lojaraiocmpreçoporunidaderi560ii1070iii1275iv1590v20120” perto de “orcincolojasacompraserár””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela ou figura, que entra como imagem"
+  },
+  "177": {
+   "motivos": [
+    "a outra leitura do caderno não confirma: “falta “quantidadedemochilas3050100custototalr105000165000315000” perto de “asproduzidasocustototale””"
+   ],
+   "por que": "conferido no caderno: o trecho que falta é o conteúdo de uma tabela ou figura, que entra como imagem"
+  }
+ },
+ "itens": {
+  "113": {
+   "motivos": [
+    "Conferência visual: a figura invade a coluna vizinha e leva um pedaço do texto da questão 114. Sugestão: Print.",
+    "a outra leitura do caderno não confirma: “falta “disponívelemhttpsptkhanacademyorgacessoem27jun2024adaptado” perto de “losdistintosemqualetapan””"
+   ],
+   "desde": "2026-11-30T23:29:03"
+  },
+  "148": {
+   "motivos": [
+    "Conferência visual: alternativas desmontadas: letra repetida (\"A a = 20\"), \"b =\" vazio, frações e expoentes perdidos. Sugestão: Print.",
+    "a outra leitura do caderno não confirma: “a 20 b 0 5 10 40 10” · “falta “b” perto de “5bba100b05ca20b05104010d”” · “falta “b” perto de “0b05104010da20beea20b40”” · “falta “4080110” perto de “05104010da20beea20b40””"
+   ],
+   "desde": "2026-11-30T23:29:03"
+  },
+  "152": {
+   "motivos": [
+    "Conferência visual: a figura sai cortada à direita (\"2010\") e embaixo (meia linha de \"Disponível em\"). Sugestão: Print."
+   ],
+   "desde": "2026-11-30T23:29:03"
+  },
+  "166": {
+   "motivos": [
+    "Conferência visual: as cinco alternativas ficam iguais, \"d Q d R\": as frações sumiram. Sugestão: Print.",
+    "alternativas com o mesmo texto (fração ou símbolo perdido?)",
+    "a outra leitura do caderno não confirma: “falta “g11g12g32g11g1214” perto de “adqedréadqdrbdqdrcdqdrdd””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:03"
+  },
+  "167": {
+   "motivos": [
+    "Conferência visual: o texto diz \"3 polegadas\" e \"4 polegadas\"; o caderno diz 3 ½ e 4 5/6. Sugestão: Print.",
+    "a outra leitura do caderno não confirma: “falta “12” perto de “elasmedindo3polegadascom”” · “falta “56” perto de “elasmedindo4polegadascon””",
+    "o extrator avisou: fração, raiz ou traço desenhado no meio do texto: conferir com o original"
+   ],
+   "desde": "2026-11-30T23:29:03"
+  },
+  "171": {
+   "motivos": [
+    "Conferência visual: o print antigo cortava o denominador \"4\" da alternativa E. Já foi corrigido; confira o print novo.",
+    "o recorte pode ter deixado parte da questão de fora: depois do fim da questão o caderno continua com “k234questão172u”"
+   ],
+   "desde": "2026-11-30T23:29:03"
+  }
+ }
+}
