@@ -48,7 +48,7 @@ Você não precisa configurar nada nem entender de computador:
         <img src="docs/imagens/pratica.png" width="420" alt="Questão sendo resolvida com marca-texto, risco a caneta e motivo do erro">
       </a>
       <p>
-        Resolva <b>2.688 questões oficiais (2009–2023)</b> filtrando por matéria, ano e idioma. Use a <b>caneta</b> e o <b>marca-texto</b> para grifar o enunciado e riscar alternativas descartadas direto na tela! Ao errar, marque o motivo (<i>conteúdo, atenção, tempo ou chute</i>).
+        Resolva <b>3.045 questões oficiais (2009–2025)</b> filtrando por matéria, ano e idioma. Use a <b>caneta</b> e o <b>marca-texto</b> para grifar o enunciado e riscar alternativas descartadas direto na tela! Ao errar, marque o motivo (<i>conteúdo, atenção, tempo ou chute</i>).
       </p>
     </td>
     <td width="50%" valign="top">

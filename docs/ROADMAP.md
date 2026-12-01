@@ -28,7 +28,7 @@ Rascunho e revisão do simulado publicados na **versão 0.5.1**.
 **Fase 4 concluída** (versão 0.5.7): a turma tem tela própria (`#turma`), aberta pelo atalho "Turma" ao lado da engrenagem,
 visível só no PC de quem organiza. **Fase 5 em andamento**, na ordem: 5.1 Conferir minha prova ✅ (versão 0.5.8, ADR 0028; gabaritos do ENEM 2026) ·
 5.2 assunto das questões ✅ (versão 0.5.9, ADR 0029; pacote de dados `dados-2026.2`) · 5.3 provas 2024/2025 (texto dos PDFs +
-microdados, com revisão humana; aguardando a revisão) · 5.4 Raspberry Pi (servidor fixo da turma; precisa de um aparelho para testar).
+microdados, com revisão humana) ✅ (versão 0.5.10, ADRs 0030 e 0031; pacote de dados `dados-2026.3`) · 5.4 Raspberry Pi (servidor fixo da turma; precisa de um aparelho para testar).
 A Fase 3.3 (IA na redação) fica para depois, por decisão do autor.
 **5.3: pacote `dados-2026.3` publicado** (2026-12-01, ADR 0031; o workflow já gera o instalador com ele, 116 MB).
 366 questões de 2024 e 2025 importadas (316 em texto, 50 como print; fora só as 4 anuladas), todas com TRI e
@@ -41,8 +41,8 @@ quatro cadernos achou e corrigiu erros sem aviso que o piloto não via: páginas
 perdida na margem, citações embaralhadas e expoentes na linha errada, agora com redes de segurança. O teste completo
 num banco de cópia confirmou o caminho: importação, app (print a 390 px e no tema escuro, texto comum das questões
 06 a 10 de 2025) e TRI de 2024 e 2025 com a escala conferida (2025 lido com o `inflate64`, por causa do Deflate64).
-**Próximo passo:** com o "pode publicar" do autor, lançar uma versão do app: as provas de 2024 e 2025 e o rodapé
-novo chegam juntos aos estudantes. A 3.3 (IA local) aguarda a medição de desempenho.
+**Versão 0.5.10 publicada** (2026-12-01): as provas de 2024 e 2025 chegam aos estudantes. **Próximo passo:** 5.4
+(Raspberry Pi), que precisa de um aparelho para testar. A 3.3 (IA local) aguarda a medição de desempenho.
 
 ## Fases
 
