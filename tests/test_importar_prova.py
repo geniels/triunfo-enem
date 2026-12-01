@@ -59,17 +59,15 @@ class Extrator(unittest.TestCase):
 QUESTAO_CONF = {"prefixo": "", "contexto": "A árvore das folhas verdes cresce perto do rio.", "introducao": "Ela é",
                 "alternativas": [{"letra": x, "texto": t} for x, t in zip("ABCDE", ["alta.", "baixa.", "larga.",
                                                                                    "fina.", "velha."])]}
-CADERNO = "".join(palavras("QUESTÃO 12 " + inteira(QUESTAO_CONF) + " QUESTÃO 13 Outra questão"))
-
-
 @unittest.skipUnless(texto_plano, "precisa de requirements-dev.txt")
 class Conferencia(unittest.TestCase):
     """A segunda opinião sobre a revisão (conferir_revisao.py): o texto aprovado contra outra leitura do caderno."""
 
     def achados(self, **mudanca):
+        caderno = "".join(palavras("QUESTÃO 12 " + inteira(QUESTAO_CONF) + " QUESTÃO 13 Outra questão"))
         q = {**QUESTAO_CONF, **mudanca}
         trechos = [q["contexto"], q["introducao"]] + [a["texto"] for a in q["alternativas"]]
-        return diferencas(trechos, CADERNO) + perdas(inteira(q), CADERNO)
+        return diferencas(trechos, caderno) + perdas(inteira(q), caderno)
 
     def test_texto_fiel_passa(self):
         self.assertEqual(self.achados(), [])
