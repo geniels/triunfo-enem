@@ -254,7 +254,9 @@ def main() -> None:
             falhas.append(ano)
             print(f"  ! não foi possível importar {ano}: {type(e).__name__}: {e}")
     if not falhas:
-        (DATA_DIR / ".tri").write_text(",".join(map(str, anos)), encoding="utf-8")
+        marca = DATA_DIR / ".tri"
+        antes = {int(a) for a in marca.read_text(encoding="utf-8").split(",") if a.strip()} if marca.exists() else set()
+        marca.write_text(",".join(map(str, sorted(antes | set(anos)))), encoding="utf-8")  # rodar só 2025 não apaga 2009
     print("Pronto." if not falhas else f"Pronto, com falhas em: {falhas}. Rode de novo para tentar outra vez.")
 
 

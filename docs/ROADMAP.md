@@ -30,8 +30,10 @@ visível só no PC de quem organiza. **Fase 5 em andamento**, na ordem: 5.1 Conf
 5.2 assunto das questões ✅ (versão 0.5.9, ADR 0029; pacote de dados `dados-2026.2`) · 5.3 provas 2024/2025 (texto dos PDFs +
 microdados, com revisão humana; aguardando a revisão) · 5.4 Raspberry Pi (servidor fixo da turma; precisa de um aparelho para testar).
 A Fase 3.3 (IA na redação) fica para depois, por decisão do autor.
-**5.3: revisão feita; aguardando a reavaliação das contestadas** (2026-11-30, ADR 0031). O autor revisou os quatro
-cadernos (só a 155 do 2º dia de 2025 ficou sem decisão). A conferência (`conferir_revisao.py`: outra leitura do
+**5.3: questões no banco; pacote `dados-2026.3` pronto, aguardando o "pode publicar"** (2026-11-30, ADR 0031).
+366 questões de 2024 e 2025 importadas (316 em texto, 50 como print; fora só as 4 anuladas), todas com TRI e
+assunto; escala conferida nas 8 áreas. Pacote: 115 MB (antes 81 MB). O autor revisou e reavaliou as contestadas
+nos quatro cadernos. A conferência (`conferir_revisao.py`: outra leitura do
 caderno + conferência visual) contestou 17 questões e levou a corrigir o extrator (rascunho da redação, enfeite da
 margem em figuras e prints, denominador cortado no print). Antes (2026-11-24): os quatro cadernos
 Azuis (2024 e 2025, 1º e 2º dias) estão extraídos em `provas/` (370 questões; 40 sugeridas como print). Rodar os
@@ -39,9 +41,8 @@ quatro cadernos achou e corrigiu erros sem aviso que o piloto não via: páginas
 perdida na margem, citações embaralhadas e expoentes na linha errada, agora com redes de segurança. O teste completo
 num banco de cópia confirmou o caminho: importação, app (print a 390 px e no tema escuro, texto comum das questões
 06 a 10 de 2025) e TRI de 2024 e 2025 com a escala conferida (2025 lido com o `inflate64`, por causa do Deflate64).
-**Próximo passo:** o autor decide de novo as contestadas (caixa roxa na página de revisão, com "mostrar só as
-pendentes") e a 155 de 2025; depois, `importar_prova_revisada.py` e `importar_tri.py 2024 2025`,
-pacote `dados-2026.3` e publicação (com o "pode publicar"). A 3.3 (IA local) aguarda a medição de desempenho.
+**Próximo passo:** com o "pode publicar": publicar `dados-2026.3` (pré-lançamento, só o `dados.zip`), trocar `DADOS`
+e `DADOS_SHA256` no workflow e gerar uma versão do app (o rodapé novo e as provas novas chegam juntos). A 3.3 (IA local) aguarda a medição de desempenho.
 
 ## Fases
 
